@@ -2,6 +2,8 @@
 
 > **A strategic approach to digital measurement: Design what to measure before you measure it.**
 
+![Dashboard Preview](03_Mock_Dashboard/dashboard_slideshow.gif)
+
 ---
 
 ## 📋 Project Overview
