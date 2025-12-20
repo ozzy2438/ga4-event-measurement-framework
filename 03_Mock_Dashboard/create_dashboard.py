@@ -35,9 +35,9 @@ fig1 = make_subplots(
         [{"type": "indicator"}, {"type": "indicator"}],
         [{"type": "scatter", "colspan": 2}, None]
     ],
-    row_heights=[0.25, 0.25, 0.5],
-    vertical_spacing=0.12,
-    horizontal_spacing=0.15
+    row_heights=[0.23, 0.23, 0.54],
+    vertical_spacing=0.20,
+    horizontal_spacing=0.20
 )
 
 # Calculate metrics
@@ -172,10 +172,16 @@ fig1.update_yaxes(title_text="Qualified Demos", row=3, col=1)
 fig1.update_layout(
     title_text="<b>Executive Overview Dashboard</b><br><sub>DataFlow Analytics - Qualified Demo Requests Performance</sub>",
     title_font_size=20,
-    height=900,
+    title_y=0.97,
+    height=1100,
     showlegend=False,
-    template="plotly_white"
+    template="plotly_white",
+    margin=dict(t=150, b=60, l=60, r=60)
 )
+
+# Update subplot title annotations to make them more readable
+for annotation in fig1['layout']['annotations'][:4]:  # First 4 are subplot titles
+    annotation['font'] = dict(size=14, color='#1f77b4')  # Larger, blue color for better contrast
 
 # Add annotations for friction/fix periods
 for anno in annotations_data:
