@@ -497,9 +497,8 @@ This portfolio shows:
 
 ## 📞 Contact
 
-**LinkedIn:** [Your LinkedIn]
-**Portfolio:** [Your Portfolio]
-**Email:** [Your Email]
+**LinkedIn:** [www.linkedin.com/in/osmanorka](https://www.linkedin.com/in/osmanorka)  
+**Email:** osmanorka@gmail.com
 
 ---
 
