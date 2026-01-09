@@ -1,6 +1,0 @@
-b2b_analytics:
-  target: dev
-  outputs:
-    dev:
-      type: duckdb
-      path: 'b2b_analytics.duckdb'

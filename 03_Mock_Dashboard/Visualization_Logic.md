@@ -428,6 +428,56 @@ GROUP BY session_id
 
 ---
 
+## 🛠️ SQL Implementation Details
+
+For technical reviewers interested in the underlying data transformation logic (e.g., using dbt), we follow this structure:
+
+### 1. Funnel Analysis Logic
+The funnel is calculated by aggregating binary flags per session.
+
+**File:** `05_SQL_Analysis/funnel_analysis.sql`
+
+```sql
+-- Conceptual dbt model: mrt_funnel
+WITH session_flags AS (
+    SELECT
+        session_id,
+        MAX(CASE WHEN event_name = 'view_page_pricing' THEN 1 ELSE 0 END) as has_viewed_pricing,
+        MAX(CASE WHEN event_name = 'start_form_demo' THEN 1 ELSE 0 END) as has_started_form,
+        MAX(CASE WHEN event_name = 'submit_form_demo' THEN 1 ELSE 0 END) as has_submitted_form
+    FROM stg_events
+    GROUP BY session_id
+)
+SELECT
+    SUM(has_viewed_pricing) as step_1,
+    SUM(has_started_form) as step_2,
+    SUM(has_submitted_form) as step_3
+FROM session_flags
+```
+
+### 2. Cohort Analysis Logic (Retention)
+Retention is calculated based on the user's "first seen" week versus their "activity" week.
+
+**File:** `05_SQL_Analysis/cohort_retention.sql`
+
+```sql
+-- Conceptual dbt model: mrt_cohort
+WITH cohorts AS (
+    SELECT user_id, MIN(DATE_TRUNC('week', event_timestamp)) as cohort_week
+    FROM stg_events
+    GROUP BY user_id
+)
+SELECT
+    c.cohort_week,
+    DATE_DIFF('week', c.cohort_week, DATE_TRUNC('week', e.event_timestamp)) as weeks_since_first_seen,
+    COUNT(DISTINCT e.user_id) as active_users
+FROM stg_events e
+JOIN cohorts c ON e.user_id = c.user_id
+GROUP BY 1, 2
+```
+
+---
+
 ## Dashboard Philosophy
 
 **Every chart answers a question:**
@@ -468,7 +518,7 @@ GROUP BY session_id
 
 ---
 
-**Document Version:** 1.0
+**Document Version:** 1.1
 **Last Updated:** December 2024
 **Owner:** Analytics Team
 **Related Documents:**
