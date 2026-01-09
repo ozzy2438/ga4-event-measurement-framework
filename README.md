@@ -308,9 +308,10 @@ This project shows how to:
 - **Google Analytics 4** (GA4) — Target analytics platform
 - **Excel** — Documentation and framework design
 - **Markdown** — Technical documentation
-- **Python** (optional) — Synthetic data generation for mock dashboards
+- **SQL** — Analysis logic for Funnel & Cohort metrics
+- **dbt (Concepts)** — Data transformation modeling strategy
 
-**Note:** This project focuses on **design** over **implementation**. The measurement framework is platform-agnostic and can be adapted to any analytics tool (GA4, Mixpanel, Amplitude, Segment, etc.).
+**Note:** This project focuses on **design** over **implementation**. However, `05_SQL_Analysis/` contains the production-ready SQL logic for Funnel and Cohort analysis, demonstrating how this would be modeled in a modern data stack (dbt).
 
 ---
 
